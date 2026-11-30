@@ -1037,6 +1037,11 @@
     }
   },
   {
+    "type": "simple_word",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "source_file",
     "named": true,
     "root": true,
@@ -1432,6 +1437,10 @@
     "named": false
   },
   {
+    "type": ",",
+    "named": false
+  },
+  {
     "type": "-",
     "named": false
   },
@@ -1582,10 +1591,6 @@
   {
     "type": "set",
     "named": false
-  },
-  {
-    "type": "simple_word",
-    "named": true
   },
   {
     "type": "then",

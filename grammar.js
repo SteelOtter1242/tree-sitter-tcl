@@ -28,12 +28,14 @@ const immTok = (op, p = 0) => alias(token.immediate(prec(p, op)), op);
 const immChoice = (ops, p = 0) =>
   ops.length === 1 ? immTok(ops[0], p) : choice(...ops.map(op => immTok(op, p)));
 
+const plainChoice = ops => (ops.length === 1 ? ops[0] : choice(...ops));
+
 const interleaved1 = (rule, delim) => seq(rule, repeat(seq(delim, rule)));
 
 const binaryExpr = (left, right, opFn, afterOp = null) => {
   const wrap = (ops, p = 0) => (afterOp ? seq(opFn(ops, p), afterOp) : opFn(ops, p));
   return choice(
-    prec.left(PREC.exp, seq(left, wrap(['**']), right)),
+    prec.right(PREC.exp, seq(left, wrap(['**']), right)),
     prec.left(PREC.muldiv, seq(left, wrap(['/', '*', '%']), right)),
     prec.left(PREC.addsub, seq(left, wrap(['+', '-']), right)),
     prec.left(PREC.shift, seq(left, wrap(['<<', '>>']), right)),
@@ -125,7 +127,40 @@ module.exports = grammar({
 
     while: $ => seq('while', $.expr, $._word),
 
-    expr_cmd: $ => seq('expr', $.expr),
+    expr_cmd: $ => seq('expr', alias($._unbraced_operand, $.expr)),
+
+    _braced_expr_group: $ => seq('{', optional($._nl), $._expr, optional($._nl), '}'),
+
+    _unbraced_operand: $ => choice(
+      $._unbraced_atom,
+      $._braced_expr_group,
+      alias($.unbraced_unary_expr, $.unary_expr),
+      alias($.unbraced_ternary_expr, $.ternary_expr),
+      seq('(', $._unbraced_operand, ')'),
+      alias($.unbraced_binop_expr, $.binop_expr),
+    ),
+
+    _unbraced_atom: $ => choice(
+      $._scalar_atom,
+      seq(
+        alias($._fn_name, $.simple_word),
+        '(',
+        optional(interleaved1($._unbraced_operand, ',')),
+        ')',
+      ),
+    ),
+
+    unbraced_unary_expr: $ => prec.left(PREC.unary, seq(
+      choice('-', '+', '~', '!'), $._unbraced_operand,
+    )),
+
+    unbraced_binop_expr: $ => binaryExpr(
+      $._unbraced_operand, $._unbraced_operand, plainChoice,
+    ),
+
+    unbraced_ternary_expr: $ => prec.right(PREC.ternary, seq(
+      $._unbraced_operand, '?', $._unbraced_operand, ':', $._unbraced_operand,
+    )),
 
     foreach: $ => seq(
       'foreach',
@@ -217,6 +252,7 @@ module.exports = grammar({
 
     _ident_imm: _ => token.immediate(/[a-zA-Z_][a-zA-Z0-9_]*/),
     _ident: _ => /[a-zA-Z_][a-zA-Z0-9_]*/,
+    _fn_name: _ => /[a-zA-Z_][a-zA-Z0-9_]*/,
 
     _id_immediate: $ => seq(
       optional($._ns_delim), $._ident_imm,
@@ -292,12 +328,12 @@ module.exports = grammar({
       $.simple_word,
     ),
 
-    number: $ => /[+-]?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?/,
-    _boolean: $ => token(choice(
+    number: _ => token(prec(1, /[+-]?(0[xX][0-9a-fA-F]+|0[bB][01]+|0[oO][0-7]+|([0-9]+(\.[0-9]*)?|\.[0-9]+)([eE][+-]?[0-9]+)?)/)),
+    _boolean: _ => token(prec(1, choice(
       '1', '0',
       /[Tt][Rr][Uu][Ee]/,
       /[Ff][Aa][Ll][Ss][Ee]/,
-    )),
+    ))),
 
     _scalar_atom: $ => choice(
       $.number,
@@ -309,7 +345,13 @@ module.exports = grammar({
 
     _expr_atom_no_brace: $ => choice(
       $._scalar_atom,
-      seq($.simple_word, '(', optional($._nl), $._expr, nlTok(')')),
+      seq(
+        alias($._fn_name, $.simple_word),
+        '(',
+        optional($._nl),
+        optional(interleaved1($._expr, seq(nlTok(','), optional($._nl)))),
+        nlTok(')'),
+      ),
     ),
 
     _expr: $ => choice(
@@ -323,13 +365,18 @@ module.exports = grammar({
     ),
 
     expr: $ => choice(
-      seq('{', optional($._nl), $._expr, optional($._nl), '}'),
+      $._braced_expr_group,
       $._word_expr,
     ),
 
     _word_expr: $ => choice(
       $._scalar_atom,
-      seq($.simple_word, immTok('('), $._immediate, $._word_inner_expr, immTok(')')),
+      seq(
+        alias($._fn_name, $.simple_word),
+        immTok('('),
+        optional(seq($._immediate, interleaved1($._word_inner_expr, seq(immTok(','), $._immediate)))),
+        immTok(')'),
+      ),
       alias($.word_unary_expr, $.unary_expr),
       seq('(', $._immediate, $._word_inner_expr, immTok(')')),
     ),
@@ -348,7 +395,7 @@ module.exports = grammar({
       $._word_inner_expr, $._word_inner_expr, immChoice, $._immediate,
     ),
 
-    word_ternary_expr: $ => prec.left(PREC.ternary, seq(
+    word_ternary_expr: $ => prec.right(PREC.ternary, seq(
       $._word_inner_expr, immTok('?'), $._immediate,
       $._word_inner_expr, immTok(':'), $._immediate, $._word_inner_expr,
     )),
@@ -359,7 +406,7 @@ module.exports = grammar({
 
     binop_expr: $ => binaryExpr($._expr, $._expr, nlChoice, optional($._nl)),
 
-    ternary_expr: $ => prec.left(PREC.ternary, seq(
+    ternary_expr: $ => prec.right(PREC.ternary, seq(
       $._expr, nlTok('?'), optional($._nl), $._expr, nlTok(':'), optional($._nl), $._expr,
     )),
 
