@@ -19,6 +19,7 @@ Regexp with a switch
 ================================================================================
 
 regexp -nocase {abc} $value
+regexp ^a{2}b $value
 
 --------------------------------------------------------------------------------
 
@@ -26,6 +27,12 @@ regexp -nocase {abc} $value
   (regexp
     (simple_word)
     (braced_word_simple)
+    (variable_substitution
+      (id)))
+  (regexp
+    (simple_word)
+    (simple_word)
+    (simple_word)
     (variable_substitution
       (id))))
 

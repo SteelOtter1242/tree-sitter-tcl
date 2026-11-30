@@ -47,7 +47,7 @@ Multiple variable and list pairs
 ================================================================================
 
 foreach k {a b} v $values {
-  puts $k $v
+  puts "$k $v"
 }
 
 --------------------------------------------------------------------------------
@@ -61,5 +61,6 @@ foreach k {a b} v $values {
     (braced_word
       (command (simple_word)
         (word_list
-          (variable_substitution (id))
-          (variable_substitution (id)))))))
+          (quoted_word
+            (variable_substitution (id))
+            (variable_substitution (id))))))))

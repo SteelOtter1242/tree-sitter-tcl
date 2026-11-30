@@ -82,14 +82,18 @@ expr 0x10 + .5
 expr 0b10 + 5.
 expr $x + {2}
 expr $x ? {2} : 3
+expr $x + {[getValue]}
+expr {$s eq {hello world}}
 
 --------------------------------------------------------------------------------
 
 (source_file
   (expr_cmd (expr (binop_expr (number) (number))))
   (expr_cmd (expr (binop_expr (number) (number))))
-  (expr_cmd (expr (binop_expr (variable_substitution (id)) (braced_word_simple))))
-  (expr_cmd (expr (ternary_expr (variable_substitution (id)) (braced_word_simple) (number)))))
+  (expr_cmd (expr (binop_expr (variable_substitution (id)) (number))))
+  (expr_cmd (expr (ternary_expr (variable_substitution (id)) (number) (number))))
+  (expr_cmd (expr (binop_expr (variable_substitution (id)) (command_substitution (command (simple_word))))))
+  (expr_cmd (expr (binop_expr (variable_substitution (id)) (braced_word_simple)))))
 
 ================================================================================
 Expressions do not consume following commands and procedures
@@ -113,10 +117,38 @@ Zero- and multi-argument math functions
 expr {rand()}
 expr {max($a, $b)}
 expr max($a,2)
+expr {pick(true, false)}
+expr pick(true, false)
 
 --------------------------------------------------------------------------------
 
 (source_file
   (expr_cmd (expr (simple_word)))
   (expr_cmd (expr (simple_word) (variable_substitution (id)) (variable_substitution (id))))
-  (expr_cmd (expr (simple_word) (variable_substitution (id)) (number))))
+  (expr_cmd (expr (simple_word) (variable_substitution (id)) (number)))
+  (expr_cmd (expr (simple_word)))
+  (expr_cmd (expr (simple_word))))
+
+================================================================================
+Unbraced expression terminated by newline after operator
+:error
+================================================================================
+
+expr $a +
+[puts hi]
+
+--------------------------------------------------------------------------------
+
+(ERROR)
+
+================================================================================
+Unbraced parenthesized expression across newline
+:error
+================================================================================
+
+expr ($a +
+$b)
+
+--------------------------------------------------------------------------------
+
+(ERROR)

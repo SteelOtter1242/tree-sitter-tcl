@@ -121,8 +121,14 @@ Parenthesized conditions and optional then keyword
 
 if ([check $v]) then {
   helper
-} elseif ($v > 0) then {
+} elseif ($v>0) then {
   other
+}
+if {
+  ($v > 0 &&
+   $v < 10)
+} then {
+  helper
 }
 
 --------------------------------------------------------------------------------
@@ -133,4 +139,32 @@ if ([check $v]) then {
     (braced_word (command (simple_word)))
     (elseif
       (expr (binop_expr (variable_substitution (id)) (number)))
-      (braced_word (command (simple_word))))))
+      (braced_word (command (simple_word)))))
+  (if
+    (expr (binop_expr
+      (binop_expr (variable_substitution (id)) (number))
+      (binop_expr (variable_substitution (id)) (number))))
+    (braced_word (command (simple_word)))))
+
+================================================================================
+Spaced unbraced parenthesized condition
+:error
+================================================================================
+
+if ($v > 0) then { other }
+
+--------------------------------------------------------------------------------
+
+(ERROR)
+
+================================================================================
+Newline before conditional body
+:error
+================================================================================
+
+if !$v
+{ other }
+
+--------------------------------------------------------------------------------
+
+(ERROR)
