@@ -238,3 +238,35 @@ set empty []
         (word_list (simple_word) (simple_word)))))
   (set (id)
     (command_substitution)))
+
+================================================================================
+Try with trap and on handlers, and catch with options variable
+================================================================================
+
+catch {risky} msg opts
+try {
+  work
+} trap {MY ERR} {msg opts} {
+  recover
+} on ok {} {
+  finish
+} finally {
+  cleanup
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (catch
+    (braced_word (command (simple_word)))
+    (simple_word)
+    (simple_word))
+  (try
+    (braced_word (command (simple_word)))
+    (braced_word_simple)
+    (arguments (argument (simple_word)) (argument (simple_word)))
+    (braced_word (command (simple_word)))
+    (simple_word)
+    (arguments)
+    (braced_word (command (simple_word)))
+    (finally (braced_word (command (simple_word))))))
