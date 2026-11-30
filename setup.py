@@ -78,5 +78,8 @@ setup(
         "bdist_wheel": BdistWheel,
         "egg_info": EggInfo,
     },
+    options={
+        "build": {"build_base": "build/repowise_tree_sitter_tcl"},
+    },
     zip_safe=False
 )
