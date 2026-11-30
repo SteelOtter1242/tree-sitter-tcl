@@ -189,10 +189,10 @@ module.exports = grammar({
       )),
     ),
 
-    _ns_delim: _ => token.immediate('::'),
+    _ns_delim: _ => token.immediate(prec(1, /::+/)),
 
-    _ident_imm: _ => token.immediate(/[a-zA-Z_][a-zA-Z0-9_]*/),
-    _ident: _ => /[a-zA-Z_][a-zA-Z0-9_]*/,
+    _ident_imm: _ => token.immediate(/[a-zA-Z0-9_]+/),
+    _ident: _ => /[a-zA-Z0-9_]+/,
 
     _id_immediate: $ => seq(
       optional($._ns_delim), $._ident_imm,
@@ -204,10 +204,23 @@ module.exports = grammar({
       repeat(seq($._ns_delim, $._ident_imm)),
     ),
 
-    array_index: $ => prec(1, seq(token.immediate('('), $._word_with_substitutions, ')')),
+    array_index: $ => prec(1, seq(
+      token.immediate('('),
+      optional($._word_with_substitutions),
+      repeat(seq(alias(':', $.simple_word), optional($._word_with_substitutions))),
+      ')',
+    )),
+
+    anon_array_index: $ => seq(
+      '(',
+      optional($._word_with_substitutions),
+      repeat(seq(alias(':', $.simple_word), optional($._word_with_substitutions))),
+      ')',
+    ),
 
     variable_substitution: $ => choice(
       prec.right(seq('$', alias($._id_immediate, $.id), optional($.array_index))),
+      seq('$', $.array_index),
       seq('$', '{', /[^}]+/, '}'),
     ),
 
@@ -233,12 +246,26 @@ module.exports = grammar({
 
     _braced_word_content: _ => token(/([^{}\\]|\\(.|\r|\n))+/),
 
+    _set_id: $ => prec.right(2, seq(alias($.simple_word, $.id), optional($.array_index))),
+
     set: $ => seq(
       'set',
       choice(
         field('name', $.braced_word_simple),
-        seq($.id, optional($.array_index)),
-        seq('$', '{', /[^}]+/, '}'),
+        seq(
+          choice(
+            $._set_id,
+            alias($.anon_array_index, $.array_index),
+            $.variable_substitution,
+            $.command_substitution,
+            $.quoted_word,
+            alias('!', $.id),
+          ),
+          repeat(choice(
+            seq($._concat, choice($._concat_part, alias('"', $.simple_word))),
+            $._imm_word_sep,
+          )),
+        ),
       ),
       optional($._word_simple),
     ),
