@@ -126,7 +126,10 @@ if ([check $v]) then {
 }
 if {
   ($v > 0 &&
+    
    $v < 10)
+    
+  || $v == 20
 } then {
   helper
 }
@@ -142,7 +145,9 @@ if {
       (braced_word (command (simple_word)))))
   (if
     (expr (binop_expr
-      (binop_expr (variable_substitution (id)) (number))
+      (binop_expr
+        (binop_expr (variable_substitution (id)) (number))
+        (binop_expr (variable_substitution (id)) (number)))
       (binop_expr (variable_substitution (id)) (number))))
     (braced_word (command (simple_word)))))
 

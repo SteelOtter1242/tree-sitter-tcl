@@ -17,9 +17,8 @@ const PREC = {
   ternary: 10, // x ? y : z
 };
 
-const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const nlTok = (op, p = 0) => alias(
-  token(prec(p, seq(optional(/\r?\n[ \t\r\f\v]*/), new RegExp(escRe(op))))),
+  token(prec(p, seq(optional(/(\r?\n[ \t\r\f\v]*)+/), op))),
   op,
 );
 const nlChoice = (ops, p = 0) =>
@@ -89,7 +88,7 @@ module.exports = grammar({
     ),
 
     _terminator: _ => choice(/\r?\n/, ';'),
-    _nl: _ => /(\r?\n)+/,
+    _nl: _ => /\r?\n([ \t\r\f\v]*\r?\n)*/,
 
     // An unpaired backslash continues a comment across LF or CRLF; pairs do not.
     // Allow a final backslash when the comment ends at EOF.

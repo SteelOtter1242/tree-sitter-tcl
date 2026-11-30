@@ -80,7 +80,7 @@
     },
     "_nl": {
       "type": "PATTERN",
-      "value": "(\\r?\\n)+"
+      "value": "\\r?\\n([ \\t\\r\\f\\v]*\\r?\\n)*"
     },
     "comment": {
       "type": "PATTERN",
@@ -2320,7 +2320,7 @@
                                           "members": [
                                             {
                                               "type": "PATTERN",
-                                              "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                                              "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                                             },
                                             {
                                               "type": "BLANK"
@@ -2328,7 +2328,7 @@
                                           ]
                                         },
                                         {
-                                          "type": "PATTERN",
+                                          "type": "STRING",
                                           "value": ","
                                         }
                                       ]
@@ -2381,7 +2381,7 @@
                         "members": [
                           {
                             "type": "PATTERN",
-                            "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                            "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                           },
                           {
                             "type": "BLANK"
@@ -2389,8 +2389,8 @@
                         ]
                       },
                       {
-                        "type": "PATTERN",
-                        "value": "\\)"
+                        "type": "STRING",
+                        "value": ")"
                       }
                     ]
                   }
@@ -2460,7 +2460,7 @@
                         "members": [
                           {
                             "type": "PATTERN",
-                            "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                            "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                           },
                           {
                             "type": "BLANK"
@@ -2468,8 +2468,8 @@
                         ]
                       },
                       {
-                        "type": "PATTERN",
-                        "value": "\\)"
+                        "type": "STRING",
+                        "value": ")"
                       }
                     ]
                   }
@@ -3612,7 +3612,7 @@
                               "members": [
                                 {
                                   "type": "PATTERN",
-                                  "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                                  "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                                 },
                                 {
                                   "type": "BLANK"
@@ -3620,8 +3620,8 @@
                               ]
                             },
                             {
-                              "type": "PATTERN",
-                              "value": "\\*\\*"
+                              "type": "STRING",
+                              "value": "**"
                             }
                           ]
                         }
@@ -3682,7 +3682,7 @@
                                   "members": [
                                     {
                                       "type": "PATTERN",
-                                      "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                                      "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                                     },
                                     {
                                       "type": "BLANK"
@@ -3690,8 +3690,8 @@
                                   ]
                                 },
                                 {
-                                  "type": "PATTERN",
-                                  "value": "\\/"
+                                  "type": "STRING",
+                                  "value": "/"
                                 }
                               ]
                             }
@@ -3715,7 +3715,7 @@
                                   "members": [
                                     {
                                       "type": "PATTERN",
-                                      "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                                      "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                                     },
                                     {
                                       "type": "BLANK"
@@ -3723,8 +3723,8 @@
                                   ]
                                 },
                                 {
-                                  "type": "PATTERN",
-                                  "value": "\\*"
+                                  "type": "STRING",
+                                  "value": "*"
                                 }
                               ]
                             }
@@ -3748,7 +3748,7 @@
                                   "members": [
                                     {
                                       "type": "PATTERN",
-                                      "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                                      "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                                     },
                                     {
                                       "type": "BLANK"
@@ -3756,7 +3756,7 @@
                                   ]
                                 },
                                 {
-                                  "type": "PATTERN",
+                                  "type": "STRING",
                                   "value": "%"
                                 }
                               ]
@@ -3820,7 +3820,7 @@
                                   "members": [
                                     {
                                       "type": "PATTERN",
-                                      "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                                      "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                                     },
                                     {
                                       "type": "BLANK"
@@ -3828,8 +3828,8 @@
                                   ]
                                 },
                                 {
-                                  "type": "PATTERN",
-                                  "value": "\\+"
+                                  "type": "STRING",
+                                  "value": "+"
                                 }
                               ]
                             }
@@ -3853,7 +3853,7 @@
                                   "members": [
                                     {
                                       "type": "PATTERN",
-                                      "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                                      "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                                     },
                                     {
                                       "type": "BLANK"
@@ -3861,7 +3861,7 @@
                                   ]
                                 },
                                 {
-                                  "type": "PATTERN",
+                                  "type": "STRING",
                                   "value": "-"
                                 }
                               ]
@@ -3925,7 +3925,7 @@
                                   "members": [
                                     {
                                       "type": "PATTERN",
-                                      "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                                      "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                                     },
                                     {
                                       "type": "BLANK"
@@ -3933,7 +3933,7 @@
                                   ]
                                 },
                                 {
-                                  "type": "PATTERN",
+                                  "type": "STRING",
                                   "value": "<<"
                                 }
                               ]
@@ -3958,7 +3958,7 @@
                                   "members": [
                                     {
                                       "type": "PATTERN",
-                                      "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                                      "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                                     },
                                     {
                                       "type": "BLANK"
@@ -3966,7 +3966,7 @@
                                   ]
                                 },
                                 {
-                                  "type": "PATTERN",
+                                  "type": "STRING",
                                   "value": ">>"
                                 }
                               ]
@@ -4030,7 +4030,7 @@
                                   "members": [
                                     {
                                       "type": "PATTERN",
-                                      "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                                      "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                                     },
                                     {
                                       "type": "BLANK"
@@ -4038,7 +4038,7 @@
                                   ]
                                 },
                                 {
-                                  "type": "PATTERN",
+                                  "type": "STRING",
                                   "value": ">"
                                 }
                               ]
@@ -4063,7 +4063,7 @@
                                   "members": [
                                     {
                                       "type": "PATTERN",
-                                      "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                                      "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                                     },
                                     {
                                       "type": "BLANK"
@@ -4071,7 +4071,7 @@
                                   ]
                                 },
                                 {
-                                  "type": "PATTERN",
+                                  "type": "STRING",
                                   "value": "<"
                                 }
                               ]
@@ -4096,7 +4096,7 @@
                                   "members": [
                                     {
                                       "type": "PATTERN",
-                                      "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                                      "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                                     },
                                     {
                                       "type": "BLANK"
@@ -4104,7 +4104,7 @@
                                   ]
                                 },
                                 {
-                                  "type": "PATTERN",
+                                  "type": "STRING",
                                   "value": ">="
                                 }
                               ]
@@ -4129,7 +4129,7 @@
                                   "members": [
                                     {
                                       "type": "PATTERN",
-                                      "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                                      "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                                     },
                                     {
                                       "type": "BLANK"
@@ -4137,7 +4137,7 @@
                                   ]
                                 },
                                 {
-                                  "type": "PATTERN",
+                                  "type": "STRING",
                                   "value": "<="
                                 }
                               ]
@@ -4201,7 +4201,7 @@
                                   "members": [
                                     {
                                       "type": "PATTERN",
-                                      "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                                      "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                                     },
                                     {
                                       "type": "BLANK"
@@ -4209,7 +4209,7 @@
                                   ]
                                 },
                                 {
-                                  "type": "PATTERN",
+                                  "type": "STRING",
                                   "value": "=="
                                 }
                               ]
@@ -4234,7 +4234,7 @@
                                   "members": [
                                     {
                                       "type": "PATTERN",
-                                      "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                                      "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                                     },
                                     {
                                       "type": "BLANK"
@@ -4242,7 +4242,7 @@
                                   ]
                                 },
                                 {
-                                  "type": "PATTERN",
+                                  "type": "STRING",
                                   "value": "!="
                                 }
                               ]
@@ -4306,7 +4306,7 @@
                                   "members": [
                                     {
                                       "type": "PATTERN",
-                                      "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                                      "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                                     },
                                     {
                                       "type": "BLANK"
@@ -4314,7 +4314,7 @@
                                   ]
                                 },
                                 {
-                                  "type": "PATTERN",
+                                  "type": "STRING",
                                   "value": "eq"
                                 }
                               ]
@@ -4339,7 +4339,7 @@
                                   "members": [
                                     {
                                       "type": "PATTERN",
-                                      "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                                      "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                                     },
                                     {
                                       "type": "BLANK"
@@ -4347,7 +4347,7 @@
                                   ]
                                 },
                                 {
-                                  "type": "PATTERN",
+                                  "type": "STRING",
                                   "value": "ne"
                                 }
                               ]
@@ -4411,7 +4411,7 @@
                                   "members": [
                                     {
                                       "type": "PATTERN",
-                                      "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                                      "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                                     },
                                     {
                                       "type": "BLANK"
@@ -4419,7 +4419,7 @@
                                   ]
                                 },
                                 {
-                                  "type": "PATTERN",
+                                  "type": "STRING",
                                   "value": "in"
                                 }
                               ]
@@ -4444,7 +4444,7 @@
                                   "members": [
                                     {
                                       "type": "PATTERN",
-                                      "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                                      "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                                     },
                                     {
                                       "type": "BLANK"
@@ -4452,7 +4452,7 @@
                                   ]
                                 },
                                 {
-                                  "type": "PATTERN",
+                                  "type": "STRING",
                                   "value": "ni"
                                 }
                               ]
@@ -4513,7 +4513,7 @@
                               "members": [
                                 {
                                   "type": "PATTERN",
-                                  "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                                  "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                                 },
                                 {
                                   "type": "BLANK"
@@ -4521,7 +4521,7 @@
                               ]
                             },
                             {
-                              "type": "PATTERN",
+                              "type": "STRING",
                               "value": "&"
                             }
                           ]
@@ -4580,7 +4580,7 @@
                               "members": [
                                 {
                                   "type": "PATTERN",
-                                  "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                                  "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                                 },
                                 {
                                   "type": "BLANK"
@@ -4588,8 +4588,8 @@
                               ]
                             },
                             {
-                              "type": "PATTERN",
-                              "value": "\\^"
+                              "type": "STRING",
+                              "value": "^"
                             }
                           ]
                         }
@@ -4647,7 +4647,7 @@
                               "members": [
                                 {
                                   "type": "PATTERN",
-                                  "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                                  "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                                 },
                                 {
                                   "type": "BLANK"
@@ -4655,8 +4655,8 @@
                               ]
                             },
                             {
-                              "type": "PATTERN",
-                              "value": "\\|"
+                              "type": "STRING",
+                              "value": "|"
                             }
                           ]
                         }
@@ -4714,7 +4714,7 @@
                               "members": [
                                 {
                                   "type": "PATTERN",
-                                  "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                                  "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                                 },
                                 {
                                   "type": "BLANK"
@@ -4722,7 +4722,7 @@
                               ]
                             },
                             {
-                              "type": "PATTERN",
+                              "type": "STRING",
                               "value": "&&"
                             }
                           ]
@@ -4781,7 +4781,7 @@
                               "members": [
                                 {
                                   "type": "PATTERN",
-                                  "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                                  "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                                 },
                                 {
                                   "type": "BLANK"
@@ -4789,8 +4789,8 @@
                               ]
                             },
                             {
-                              "type": "PATTERN",
-                              "value": "\\|\\|"
+                              "type": "STRING",
+                              "value": "||"
                             }
                           ]
                         }
@@ -4847,7 +4847,7 @@
                       "members": [
                         {
                           "type": "PATTERN",
-                          "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                          "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                         },
                         {
                           "type": "BLANK"
@@ -4855,8 +4855,8 @@
                       ]
                     },
                     {
-                      "type": "PATTERN",
-                      "value": "\\?"
+                      "type": "STRING",
+                      "value": "?"
                     }
                   ]
                 }
@@ -4896,7 +4896,7 @@
                       "members": [
                         {
                           "type": "PATTERN",
-                          "value": "\\r?\\n[ \\t\\r\\f\\v]*"
+                          "value": "(\\r?\\n[ \\t\\r\\f\\v]*)+"
                         },
                         {
                           "type": "BLANK"
@@ -4904,7 +4904,7 @@
                       ]
                     },
                     {
-                      "type": "PATTERN",
+                      "type": "STRING",
                       "value": ":"
                     }
                   ]
