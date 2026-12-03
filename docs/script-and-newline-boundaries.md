@@ -10,7 +10,7 @@ Independent parser fix on the [runtime-suite prerequisite](runtime-coverage.md).
 | Backslash-newline between words/before `]` | Separate arguments; following procedure remains callable |
 | Newlines inside an array index, including literal braces | Lookups print both stored values |
 | Multiline procedure defaults | Parameter names/defaults and no-argument calls work |
-| Multiline braced arithmetic/math, including indented continuations | Conditions execute; results are 3 and `sin(1)` |
+| Multiline braced arithmetic/math, including function-name spacing | Conditions execute; results are 3 and `sin(1)` |
 | Mixed ordinary/continued blank lines in a braced condition | Results for 0, 5 and 20 are false, true and true |
 | `if $v` or `if sin(` crossing a newline | Exact native Tcl arity/expression errors |
 
@@ -21,7 +21,7 @@ this PR rejects them, matching Tcl.
 
 All **78/78** corpus cases have native checks: **66** runtime-asserted,
 **12** exact expected errors, **0** unmapped.
-Parser **78/78**; highlighting **120/120**; Node **4/4**; Python **2/2**;
+Parser **78/78**; highlighting **120/120**; Node **5/5**; Python **2/2**;
 ESLint, Tcl runtime and fixture `tclint` pass.
 
 ```sh

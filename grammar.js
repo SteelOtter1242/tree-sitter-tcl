@@ -299,7 +299,7 @@ module.exports = grammar({
       // As a mathematical function whose arguments have any of the above
       // forms for operands, such as sin($x). See MATH FUNCTIONS below for a
       // discussion of how mathematical functions are handled.
-      seq($.simple_word, '(', optional($._nl), $._expr, nlTok(')')),
+      seq($.simple_word, optional($._nl), '(', optional($._nl), $._expr, nlTok(')')),
 
       // As a Tcl command enclosed in brackets. The command will be executed
       // and its result will be used as the operand.

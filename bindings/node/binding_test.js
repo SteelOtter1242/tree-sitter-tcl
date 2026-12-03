@@ -33,3 +33,12 @@ test('array indices accept newlines inside literal braces', () => {
   const tree = parser.parse('puts $items({a\nb})\n');
   assert.strictEqual(tree.rootNode.hasError, false, tree.rootNode.toString());
 });
+
+test('braced math functions accept newlines before their opening parenthesis', () => {
+  const parser = new Parser();
+  parser.setLanguage(require('.'));
+  for (const newline of ['\n', '\r\n']) {
+    const tree = parser.parse(`if {sin${newline}(${newline}0 + 1${newline})} {}${newline}`);
+    assert.strictEqual(tree.rootNode.hasError, false, tree.rootNode.toString());
+  }
+});
