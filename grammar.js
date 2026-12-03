@@ -18,7 +18,7 @@ const PREC = {
 };
 
 const nlTok = (op, p = 0) => alias(
-  token(prec(p, seq(optional(/(?:\\\r?\n|\r?\n[ \t\r\f\v]*)+/), op))),
+  token(prec(p, seq(optional(/(?:(?:\\\r?\n|\r?\n)[ \t\r\f\v]*)+/), op))),
   op,
 );
 const opTok = (op, p = 0) => alias(token(prec(p, op)), op);

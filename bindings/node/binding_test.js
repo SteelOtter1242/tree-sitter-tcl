@@ -8,3 +8,12 @@ test('can parse an array element', () => {
   const tree = parser.parse('set anAry(msg) "Hello, World!"\nputs $anAry(msg)\n');
   assert.strictEqual(tree.rootNode.hasError, false, tree.rootNode.toString());
 });
+
+test('braced expressions accept indented LF and CRLF continuations', () => {
+  const parser = new Parser();
+  parser.setLanguage(require('.'));
+  for (const newline of ['\n', '\r\n']) {
+    const tree = parser.parse(`if {1${newline}\\${newline}    + 2} {}${newline}`);
+    assert.strictEqual(tree.rootNode.hasError, false, tree.rootNode.toString());
+  }
+});

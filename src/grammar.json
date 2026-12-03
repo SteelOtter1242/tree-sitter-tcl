@@ -1332,7 +1332,7 @@
                         "members": [
                           {
                             "type": "PATTERN",
-                            "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                            "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                           },
                           {
                             "type": "BLANK"
@@ -1423,7 +1423,7 @@
                         "members": [
                           {
                             "type": "PATTERN",
-                            "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                            "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                           },
                           {
                             "type": "BLANK"
@@ -2494,7 +2494,7 @@
                           "members": [
                             {
                               "type": "PATTERN",
-                              "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                              "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                             },
                             {
                               "type": "BLANK"
@@ -2559,7 +2559,7 @@
                               "members": [
                                 {
                                   "type": "PATTERN",
-                                  "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                                  "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                                 },
                                 {
                                   "type": "BLANK"
@@ -2592,7 +2592,7 @@
                               "members": [
                                 {
                                   "type": "PATTERN",
-                                  "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                                  "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                                 },
                                 {
                                   "type": "BLANK"
@@ -2625,7 +2625,7 @@
                               "members": [
                                 {
                                   "type": "PATTERN",
-                                  "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                                  "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                                 },
                                 {
                                   "type": "BLANK"
@@ -2692,7 +2692,7 @@
                               "members": [
                                 {
                                   "type": "PATTERN",
-                                  "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                                  "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                                 },
                                 {
                                   "type": "BLANK"
@@ -2725,7 +2725,7 @@
                               "members": [
                                 {
                                   "type": "PATTERN",
-                                  "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                                  "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                                 },
                                 {
                                   "type": "BLANK"
@@ -2792,7 +2792,7 @@
                               "members": [
                                 {
                                   "type": "PATTERN",
-                                  "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                                  "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                                 },
                                 {
                                   "type": "BLANK"
@@ -2825,7 +2825,7 @@
                               "members": [
                                 {
                                   "type": "PATTERN",
-                                  "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                                  "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                                 },
                                 {
                                   "type": "BLANK"
@@ -2892,7 +2892,7 @@
                               "members": [
                                 {
                                   "type": "PATTERN",
-                                  "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                                  "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                                 },
                                 {
                                   "type": "BLANK"
@@ -2925,7 +2925,7 @@
                               "members": [
                                 {
                                   "type": "PATTERN",
-                                  "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                                  "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                                 },
                                 {
                                   "type": "BLANK"
@@ -2958,7 +2958,7 @@
                               "members": [
                                 {
                                   "type": "PATTERN",
-                                  "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                                  "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                                 },
                                 {
                                   "type": "BLANK"
@@ -2991,7 +2991,7 @@
                               "members": [
                                 {
                                   "type": "PATTERN",
-                                  "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                                  "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                                 },
                                 {
                                   "type": "BLANK"
@@ -3058,7 +3058,7 @@
                               "members": [
                                 {
                                   "type": "PATTERN",
-                                  "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                                  "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                                 },
                                 {
                                   "type": "BLANK"
@@ -3091,7 +3091,7 @@
                               "members": [
                                 {
                                   "type": "PATTERN",
-                                  "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                                  "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                                 },
                                 {
                                   "type": "BLANK"
@@ -3158,7 +3158,7 @@
                               "members": [
                                 {
                                   "type": "PATTERN",
-                                  "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                                  "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                                 },
                                 {
                                   "type": "BLANK"
@@ -3191,7 +3191,7 @@
                               "members": [
                                 {
                                   "type": "PATTERN",
-                                  "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                                  "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                                 },
                                 {
                                   "type": "BLANK"
@@ -3258,7 +3258,7 @@
                               "members": [
                                 {
                                   "type": "PATTERN",
-                                  "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                                  "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                                 },
                                 {
                                   "type": "BLANK"
@@ -3291,7 +3291,7 @@
                               "members": [
                                 {
                                   "type": "PATTERN",
-                                  "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                                  "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                                 },
                                 {
                                   "type": "BLANK"
@@ -3355,7 +3355,7 @@
                           "members": [
                             {
                               "type": "PATTERN",
-                              "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                              "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                             },
                             {
                               "type": "BLANK"
@@ -3417,7 +3417,7 @@
                           "members": [
                             {
                               "type": "PATTERN",
-                              "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                              "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                             },
                             {
                               "type": "BLANK"
@@ -3479,7 +3479,7 @@
                           "members": [
                             {
                               "type": "PATTERN",
-                              "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                              "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                             },
                             {
                               "type": "BLANK"
@@ -3541,7 +3541,7 @@
                           "members": [
                             {
                               "type": "PATTERN",
-                              "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                              "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                             },
                             {
                               "type": "BLANK"
@@ -3603,7 +3603,7 @@
                           "members": [
                             {
                               "type": "PATTERN",
-                              "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                              "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                             },
                             {
                               "type": "BLANK"
@@ -3667,7 +3667,7 @@
                       "members": [
                         {
                           "type": "PATTERN",
-                          "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                          "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                         },
                         {
                           "type": "BLANK"
@@ -3716,7 +3716,7 @@
                       "members": [
                         {
                           "type": "PATTERN",
-                          "value": "(?:\\\\\\r?\\n|\\r?\\n[ \\t\\r\\f\\v]*)+"
+                          "value": "(?:(?:\\\\\\r?\\n|\\r?\\n)[ \\t\\r\\f\\v]*)+"
                         },
                         {
                           "type": "BLANK"
