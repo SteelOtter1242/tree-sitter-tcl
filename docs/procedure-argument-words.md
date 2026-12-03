@@ -10,9 +10,11 @@ Independent parser fix on the [runtime-suite prerequisite](runtime-coverage.md).
 | `proc f $args { helper }` and `proc g [list x y] { other }` | Both lists define `x y`; calls preserve a `two words` argument |
 
 These two snippets fail upstream `90e87ed` parsing and pass this PR.
+Continuation guards also check that LF/CRLF after `args` separate the body;
+the original corpus case calls that procedure with a multiword argument.
 All **72/72** corpus cases have native checks: **62** runtime-asserted,
 **10** exact expected errors, **0** unmapped.
-Parser **72/72**; highlighting **120/120**; Node **1/1**; Python **2/2**;
+Parser **72/72**; highlighting **120/120**; Node **2/2**; Python **2/2**;
 ESLint, Tcl runtime and fixture `tclint` pass.
 
 ```sh

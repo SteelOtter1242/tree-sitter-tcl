@@ -7,6 +7,8 @@ runtime_case {procedures.txt::Quoted procedure arguments and a following procedu
     assert_equal [f first {two words}] [list first {two words}]
     assert_equal [info args g] ""
     assert_equal [g] preserved
+    proc helper {} {uplevel 1 {set args}}
+    assert_equal [h first {two words}] [list first {two words}]
 }
 
 runtime_case {procedures.txt::Dynamic procedure arguments} runtime-asserted {

@@ -36,6 +36,8 @@ Quoted procedure arguments and a following procedure
 
 proc f "x y" { helper }
 proc g {} { other }
+proc h args\
+{ helper }
 
 --------------------------------------------------------------------------------
 
@@ -50,6 +52,13 @@ proc g {} { other }
   (procedure
     (simple_word)
     (arguments)
+    (braced_word
+      (command
+        (simple_word))))
+  (procedure
+    (simple_word)
+    (arguments
+      (simple_word))
     (braced_word
       (command
         (simple_word)))))
