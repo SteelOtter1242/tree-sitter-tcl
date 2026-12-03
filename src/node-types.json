@@ -61,10 +61,6 @@
       "required": false,
       "types": [
         {
-          "type": "array_index",
-          "named": true
-        },
-        {
           "type": "command_substitution",
           "named": true
         },
@@ -233,10 +229,6 @@
       "required": true,
       "types": [
         {
-          "type": "array_index",
-          "named": true
-        },
-        {
           "type": "braced_word",
           "named": true
         },
@@ -285,10 +277,6 @@
         "multiple": true,
         "required": true,
         "types": [
-          {
-            "type": "array_index",
-            "named": true
-          },
           {
             "type": "braced_word_simple",
             "named": true
@@ -405,10 +393,6 @@
         "required": true,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
             "type": "braced_word",
             "named": true
           },
@@ -458,10 +442,6 @@
         "multiple": true,
         "required": true,
         "types": [
-          {
-            "type": "array_index",
-            "named": true
-          },
           {
             "type": "braced_word",
             "named": true
@@ -569,10 +549,6 @@
       "required": true,
       "types": [
         {
-          "type": "array_index",
-          "named": true
-        },
-        {
           "type": "braced_word",
           "named": true
         },
@@ -613,10 +589,6 @@
       "types": [
         {
           "type": "arguments",
-          "named": true
-        },
-        {
-          "type": "array_index",
           "named": true
         },
         {
@@ -662,10 +634,6 @@
       "multiple": true,
       "required": false,
       "types": [
-        {
-          "type": "array_index",
-          "named": true
-        },
         {
           "type": "command_substitution",
           "named": true
@@ -726,10 +694,6 @@
         "multiple": true,
         "required": true,
         "types": [
-          {
-            "type": "array_index",
-            "named": true
-          },
           {
             "type": "braced_word",
             "named": true
@@ -796,10 +760,6 @@
         "required": true,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
             "type": "braced_word",
             "named": true
           },
@@ -833,10 +793,6 @@
         "multiple": true,
         "required": true,
         "types": [
-          {
-            "type": "array_index",
-            "named": true
-          },
           {
             "type": "braced_word",
             "named": true
@@ -901,10 +857,6 @@
       "required": true,
       "types": [
         {
-          "type": "array_index",
-          "named": true
-        },
-        {
           "type": "braced_word_simple",
           "named": true
         },
@@ -943,10 +895,6 @@
       "multiple": true,
       "required": false,
       "types": [
-        {
-          "type": "array_index",
-          "named": true
-        },
         {
           "type": "braced_word_simple",
           "named": true
@@ -1176,10 +1124,6 @@
           "named": true
         },
         {
-          "type": "array_index",
-          "named": true
-        },
-        {
           "type": "braced_word",
           "named": true
         },
@@ -1298,10 +1242,6 @@
       "required": true,
       "types": [
         {
-          "type": "array_index",
-          "named": true
-        },
-        {
           "type": "braced_word",
           "named": true
         },
@@ -1344,10 +1284,6 @@
       "multiple": true,
       "required": true,
       "types": [
-        {
-          "type": "array_index",
-          "named": true
-        },
         {
           "type": "braced_word",
           "named": true

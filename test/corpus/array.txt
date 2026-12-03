@@ -113,3 +113,29 @@ puts $items("a b")
         (id)
         (array_index
           (simple_word))))))
+
+================================================================================
+Literal delimiters after substitutions in array indices
+================================================================================
+
+puts $items("$key;tail")
+puts $items($key;tail)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command (simple_word)
+    (word_list
+      (variable_substitution
+        (id)
+        (array_index
+          (simple_word)
+          (variable_substitution (id))
+          (simple_word)))))
+  (command (simple_word)
+    (word_list
+      (variable_substitution
+        (id)
+        (array_index
+          (variable_substitution (id))
+          (simple_word))))))

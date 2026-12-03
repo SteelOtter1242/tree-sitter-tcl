@@ -236,3 +236,26 @@ Braced command names are literal words
 (source_file
   (command (braced_word_simple) (word_list (braced_word (command (simple_word)))))
   (command (braced_word_simple)))
+
+================================================================================
+Literal parentheses do not protect word or command boundaries
+================================================================================
+
+helper f(a b)
+puts foo(bar
+puts baz)
+helper f(; helper tail)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command (simple_word)
+    (word_list (simple_word) (simple_word) (simple_word) (simple_word) (simple_word)))
+  (command (simple_word)
+    (word_list (simple_word) (simple_word) (simple_word)))
+  (command (simple_word)
+    (word_list (simple_word) (simple_word)))
+  (command (simple_word)
+    (word_list (simple_word) (simple_word)))
+  (command (simple_word)
+    (word_list (simple_word) (simple_word))))

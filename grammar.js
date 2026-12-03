@@ -160,7 +160,7 @@ module.exports = grammar({
     _word_simple_part: $ => choice(
       $.escaped_character,
       $.command_substitution,
-      prec.right(seq($.simple_word, optional($.array_index))),
+      $.simple_word,
       alias('!', $.simple_word),
       $.variable_substitution,
     ),
@@ -176,7 +176,7 @@ module.exports = grammar({
     _concat_part: $ => choice(
       $.escaped_character,
       $.command_substitution,
-      prec.right(seq($.simple_word, optional($.array_index))),
+      $.simple_word,
       alias('!', $.simple_word),
       $.variable_substitution,
     ),
@@ -206,11 +206,16 @@ module.exports = grammar({
 
     array_index: $ => prec(1, seq(token.immediate('('), $._array_index_content, ')')),
 
-    _array_index_content: $ => interleaved1(choice(
-      $._word_simple_part,
-      $._unquoted_braces,
-      alias(token(prec(1, /[^$\\\[\]{}()]+/)), $.simple_word),
-    ), $._concat),
+    _array_index_content: $ => repeat1(choice(
+      $.escaped_character,
+      $.command_substitution,
+      $.variable_substitution,
+      alias(token(prec(1, /[^$\\\[)]+/)), $.simple_word),
+    )),
+
+    _literal_array_index: $ => prec(1, seq(
+      token.immediate('('), $._word_with_substitutions, token.immediate(')'),
+    )),
 
     variable_substitution: $ => choice(
       prec.right(seq('$', alias($._id_immediate, $.id), optional($.array_index))),
@@ -243,7 +248,7 @@ module.exports = grammar({
       'set',
       choice(
         field('name', $.braced_word_simple),
-        seq($.id, optional($.array_index)),
+        seq($.id, optional(alias($._literal_array_index, $.array_index))),
         seq('$', '{', /[^}]+/, '}'),
       ),
       optional($._word_simple),

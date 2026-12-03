@@ -68,3 +68,21 @@ runtime_case {regexp.txt::Newline ends regexp before the next command} runtime-a
     assert_equal [eval $source] next
     assert_equal $calls 1
 }
+
+runtime_case {commands.txt::Literal parentheses do not protect word or command boundaries} \
+    runtime-asserted {
+    set calls {}
+    proc helper args {lappend ::calls $args}
+    eval $source
+    assert_equal [llength $calls] 3
+    assert_equal [lindex $calls 0] [list f(a b)]
+    assert_equal [lindex $calls 1] [list f(]
+    assert_equal [lindex $calls 2] [list tail)]
+} "foo(bar\nbaz)\n"
+
+runtime_case {array.txt::Literal delimiters after substitutions in array indices} runtime-asserted {
+    set key id
+    set {items("id;tail")} quoted
+    set {items(id;tail)} plain
+    eval $source
+} "quoted\nplain\n"
