@@ -589,6 +589,10 @@
                   {
                     "type": "SYMBOL",
                     "name": "_imm_word_sep"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "_unquoted_braces"
                   }
                 ]
               }
@@ -689,22 +693,69 @@
       ]
     },
     "_unquoted_braces": {
-      "type": "SEQ",
+      "type": "CHOICE",
       "members": [
         {
-          "type": "STRING",
-          "value": "{"
-        },
-        {
-          "type": "REPEAT",
+          "type": "PREC_DYNAMIC",
+          "value": 1,
           "content": {
-            "type": "SYMBOL",
-            "name": "_word_with_substitutions"
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "IMMEDIATE_TOKEN",
+                "content": {
+                  "type": "STRING",
+                  "value": "{"
+                }
+              },
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SEQ",
+                    "members": [
+                      {
+                        "type": "SYMBOL",
+                        "name": "_concat"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "_word_with_substitutions"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ]
+              },
+              {
+                "type": "IMMEDIATE_TOKEN",
+                "content": {
+                  "type": "STRING",
+                  "value": "}"
+                }
+              }
+            ]
           }
         },
         {
-          "type": "STRING",
-          "value": "}"
+          "type": "IMMEDIATE_TOKEN",
+          "content": {
+            "type": "STRING",
+            "value": "{"
+          }
+        },
+        {
+          "type": "IMMEDIATE_TOKEN",
+          "content": {
+            "type": "PREC",
+            "value": -1,
+            "content": {
+              "type": "STRING",
+              "value": "}"
+            }
+          }
         }
       ]
     },
@@ -799,6 +850,10 @@
                         },
                         "named": true,
                         "value": "simple_word"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "_unquoted_braces"
                       }
                     ]
                   }
@@ -807,6 +862,10 @@
               {
                 "type": "SYMBOL",
                 "name": "_imm_word_sep"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_unquoted_braces"
               }
             ]
           }
@@ -2222,7 +2281,11 @@
       }
     }
   ],
-  "conflicts": [],
+  "conflicts": [
+    [
+      "_unquoted_braces"
+    ]
+  ],
   "precedences": [],
   "externals": [
     {

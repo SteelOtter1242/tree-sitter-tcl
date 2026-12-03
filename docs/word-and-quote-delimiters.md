@@ -15,14 +15,14 @@ Independent parser fix on the [runtime-suite prerequisite](runtime-coverage.md).
 | Regexp switches and `{2}` quantifiers | Original calls return 0, 0, 1; one/three As fail |
 | Quoted array-index whitespace | Existing array case prints the added value |
 | Command following `regexp` | Executes separately and returns its result |
-| Literal parentheses around spaces/newlines/semicolons | Separate arguments and commands; exact stdout |
+| Parentheses/midword braces around spaces/newlines/semicolons | Separate arguments and commands; exact stdout |
 | Semicolons/braces/parentheses/dollars in array indices | Literal index characters; the first `)` ends the index |
 
 The new literal forms fail upstream `90e87ed` parsing and pass this PR.
 Array whitespace and the command following `regexp` are preservation guards.
 All **80/80** corpus cases have native checks: **70** runtime-asserted,
 **10** exact expected errors, **0** unmapped.
-Parser **80/80**; highlighting **123/123**; Node **3/3**; Python **2/2**;
+Parser **80/80**; highlighting **123/123**; Node **4/4**; Python **2/2**;
 ESLint, Tcl runtime and fixture `tclint` pass.
 
 ```sh

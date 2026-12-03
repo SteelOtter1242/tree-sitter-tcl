@@ -238,13 +238,18 @@ Braced command names are literal words
   (command (braced_word_simple)))
 
 ================================================================================
-Literal parentheses do not protect word or command boundaries
+Literal midword delimiters do not protect word or command boundaries
 ================================================================================
 
 helper f(a b)
 puts foo(bar
 puts baz)
 helper f(; helper tail)
+regexp a b{
+puts next}
+helper a{ b}
+helper c{; helper d}
+proc quantify {} {regexp -nocase ^a{2}b AAb}
 
 --------------------------------------------------------------------------------
 
@@ -258,4 +263,18 @@ helper f(; helper tail)
   (command (simple_word)
     (word_list (simple_word) (simple_word)))
   (command (simple_word)
-    (word_list (simple_word) (simple_word))))
+    (word_list (simple_word) (simple_word)))
+  (regexp (simple_word) (simple_word))
+  (command (simple_word)
+    (word_list (simple_word)))
+  (command (simple_word)
+    (word_list (simple_word) (simple_word)))
+  (command (simple_word)
+    (word_list (simple_word)))
+  (command (simple_word)
+    (word_list (simple_word)))
+  (procedure
+    (simple_word)
+    (arguments)
+    (braced_word
+      (regexp (simple_word) (simple_word) (simple_word) (simple_word) (simple_word)))))

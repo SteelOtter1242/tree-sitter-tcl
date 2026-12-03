@@ -35,6 +35,8 @@ module.exports = grammar({
     $._terminator,
   ],
 
+  conflicts: $ => [[$._unquoted_braces]],
+
   extras: $ => [
     /\s+/,
     token(prec(1, /\\\r?\n/)),
@@ -153,6 +155,7 @@ module.exports = grammar({
             $._unquoted_braces,
           )),
           $._imm_word_sep,
+          $._unquoted_braces,
         )),
       ),
     ),
@@ -171,7 +174,16 @@ module.exports = grammar({
       $._unquoted_braces,
     ), $._concat),
 
-    _unquoted_braces: $ => seq('{', repeat($._word_with_substitutions), '}'),
+    // Group adjacent balanced braces without hiding separators; unmatched braces stay literal.
+    _unquoted_braces: $ => choice(
+      prec.dynamic(1, seq(
+        token.immediate('{'),
+        optional(seq($._concat, $._word_with_substitutions)),
+        token.immediate('}'),
+      )),
+      token.immediate('{'),
+      token.immediate(prec(-1, '}')),
+    ),
 
     _concat_part: $ => choice(
       $.escaped_character,
@@ -184,8 +196,9 @@ module.exports = grammar({
     _concat_word: $ => seq(
       choice($._concat_part, $.quoted_word, alias('(', $.simple_word), alias(')', $.simple_word)),
       repeat(choice(
-        seq($._concat, choice($._concat_part, alias('"', $.simple_word))),
+        seq($._concat, choice($._concat_part, alias('"', $.simple_word), $._unquoted_braces)),
         $._imm_word_sep,
+        $._unquoted_braces,
       )),
     ),
 
