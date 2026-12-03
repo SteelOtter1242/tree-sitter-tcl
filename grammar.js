@@ -35,6 +35,8 @@ module.exports = grammar({
     $._terminator,
   ],
 
+  conflicts: $ => [[$._unquoted_braces]],
+
   extras: $ => [
     /\s+/,
     token(prec(1, /\\\r?\n/)),
@@ -73,9 +75,9 @@ module.exports = grammar({
     // regexp ?switches? exp string ?matchVar? ?subMatchVar subMatchVar ...?
     regexp: $ => seq(
       'regexp',
-      $._word_simple, // exp
-      $._concat_word, // string
-      repeat($._concat_word),
+      $._word_simple,
+      $._word_simple,
+      repeat($._word_simple),
     ),
 
     regsub: $ => seq(
@@ -117,7 +119,7 @@ module.exports = grammar({
     ),
 
     command: $ => seq(
-      field('name', $._word),
+      field('name', seq(optional($.unpack), choice($.braced_word_simple, $._concat_word))),
       optional(field('arguments', $.word_list)),
     ),
 
@@ -137,14 +139,24 @@ module.exports = grammar({
     // Only braces at the start of a word suppress substitutions.
     _word_simple: $ => seq(optional($.unpack), $._word_simple_content),
 
+    _imm_word_sep: $ => prec(-1, alias(
+      choice(token.immediate(':'), token.immediate('('), token.immediate(')')),
+      $.simple_word,
+    )),
+
     _word_simple_content: $ => choice(
       $.braced_word_simple,
       seq(
-        $._word_simple_part,
-        repeat(seq($._concat, choice(
-          $._word_simple_part,
+        choice($._word_simple_part, $.quoted_word, alias('(', $.simple_word), alias(')', $.simple_word)),
+        repeat(choice(
+          seq($._concat, choice(
+            $._word_simple_part,
+            alias('"', $.simple_word),
+            $._unquoted_braces,
+          )),
+          $._imm_word_sep,
           $._unquoted_braces,
-        ))),
+        )),
       ),
     ),
 
@@ -152,26 +164,42 @@ module.exports = grammar({
       $.escaped_character,
       $.command_substitution,
       $.simple_word,
-      $.quoted_word,
+      alias('!', $.simple_word),
       $.variable_substitution,
     ),
 
     _word_with_substitutions: $ => interleaved1(choice(
       $._word_simple_part,
+      alias('"', $.simple_word),
       $._unquoted_braces,
     ), $._concat),
 
-    _unquoted_braces: $ => seq('{', repeat($._word_with_substitutions), '}'),
+    // Group adjacent balanced braces without hiding separators; unmatched braces stay literal.
+    _unquoted_braces: $ => choice(
+      prec.dynamic(1, seq(
+        token.immediate('{'),
+        optional(seq($._concat, $._word_with_substitutions)),
+        token.immediate('}'),
+      )),
+      token.immediate('{'),
+      token.immediate(prec(-1, '}')),
+    ),
 
-    _concat_word: $ => interleaved1(
-      choice(
-        $.escaped_character,
-        $.command_substitution,
-        seq($.simple_word, optional($.array_index)),
-        $.quoted_word,
-        $.variable_substitution,
-      ),
-      $._concat,
+    _concat_part: $ => choice(
+      $.escaped_character,
+      $.command_substitution,
+      $.simple_word,
+      alias('!', $.simple_word),
+      $.variable_substitution,
+    ),
+
+    _concat_word: $ => seq(
+      choice($._concat_part, $.quoted_word, alias('(', $.simple_word), alias(')', $.simple_word)),
+      repeat(choice(
+        seq($._concat, choice($._concat_part, alias('"', $.simple_word), $._unquoted_braces)),
+        $._imm_word_sep,
+        $._unquoted_braces,
+      )),
     ),
 
     _ns_delim: _ => token.immediate('::'),
@@ -189,14 +217,25 @@ module.exports = grammar({
       repeat(seq($._ns_delim, $._ident_imm)),
     ),
 
-    array_index: $ => seq(token.immediate('('), $._word_with_substitutions, ')'),
+    array_index: $ => prec(1, seq(token.immediate('('), $._array_index_content, ')')),
 
-    variable_substitution: $ => seq(
-      choice(
-        seq('$', alias($._id_immediate, $.id)),
-        seq('$', '{', /[^}]+/, '}'),
-      ),
-      optional($.array_index),
+    // Keep whitespace literal without outlexing identifiers after '$'.
+    _array_index_content: $ => repeat1(choice(
+      $.escaped_character,
+      $.command_substitution,
+      $.variable_substitution,
+      alias('$', $.simple_word),
+      alias(token(prec(1, /[ \t\r\n\f\v]+/)), $.simple_word),
+      alias(token(prec(-1, /[^$\\\[)]+/)), $.simple_word),
+    )),
+
+    _literal_array_index: $ => prec(1, seq(
+      token.immediate('('), $._word_with_substitutions, token.immediate(')'),
+    )),
+
+    variable_substitution: $ => choice(
+      prec.right(seq('$', alias($._id_immediate, $.id), optional($.array_index))),
+      seq('$', '{', /[^}]+/, '}'),
     ),
 
     braced_word: $ => choice(
@@ -225,7 +264,7 @@ module.exports = grammar({
       'set',
       choice(
         field('name', $.braced_word_simple),
-        seq($.id, optional($.array_index)),
+        seq($.id, optional(alias($._literal_array_index, $.array_index))),
         seq('$', '{', /[^}]+/, '}'),
       ),
       optional($._word_simple),
@@ -375,7 +414,7 @@ module.exports = grammar({
 
     escaped_character: _ => /\\./,
 
-    _quoted_word_content: _ => token(prec(-1, /[^$\\\[\]"]+/)),
+    _quoted_word_content: _ => token(prec(-1, /[^$\\\["]+/)),
 
     command_substitution: $ => seq('[', $._command, ']'),
 

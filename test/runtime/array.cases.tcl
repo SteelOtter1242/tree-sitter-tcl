@@ -19,7 +19,8 @@ runtime_case {array.txt::Substitutions inside braces in array indices} runtime-a
 
 runtime_case {array.txt::Read array elements in command arguments} runtime-asserted {
     set items(first) first
+    set {items("a b")} spaced
     set key first
     eval $source
     assert_equal $value first
-} "first\nprefixfirstsuffix\n"
+} "first\nprefixfirstsuffix\nspaced\n"

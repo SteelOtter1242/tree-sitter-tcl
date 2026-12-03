@@ -67,6 +67,7 @@ puts $items(first)
 set value $items($key)
 regsub x $items([list first]) y
 puts prefix$items(first)suffix
+puts $items("a b")
 
 --------------------------------------------------------------------------------
 
@@ -104,4 +105,63 @@ puts prefix$items(first)suffix
         (id)
         (array_index
           (simple_word)))
-      (simple_word))))
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (variable_substitution
+        (id)
+        (array_index
+          (simple_word))))))
+
+================================================================================
+Literal delimiters after substitutions in array indices
+================================================================================
+
+puts $items("$key;tail")
+puts $items($key;tail)
+puts $items(${key}{tail)
+puts $items(${key}(extra))
+puts $items("$")
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command (simple_word)
+    (word_list
+      (variable_substitution
+        (id)
+        (array_index
+          (simple_word)
+          (variable_substitution (id))
+          (simple_word)))))
+  (command (simple_word)
+    (word_list
+      (variable_substitution
+        (id)
+        (array_index
+          (variable_substitution (id))
+          (simple_word)))))
+  (command (simple_word)
+    (word_list
+      (variable_substitution
+        (id)
+        (array_index
+          (variable_substitution)
+          (simple_word)))))
+  (command (simple_word)
+    (word_list
+      (variable_substitution
+        (id)
+        (array_index
+          (variable_substitution)
+          (simple_word)))
+      (simple_word)))
+  (command (simple_word)
+    (word_list
+      (variable_substitution
+        (id)
+        (array_index
+          (simple_word)
+          (simple_word)
+          (simple_word))))))
