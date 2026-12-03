@@ -18,8 +18,12 @@ runtime_case {regexp.txt::Expanded regexp pattern} runtime-asserted {
 
 runtime_case \
     {regexp.txt::Literal expansion marker before another regsub argument} runtime-asserted {
+    set replacements {}
+    proc record_replacement {name index operation} {lappend ::replacements $::result}
+    trace add variable result write record_replacement
     assert_equal [eval $source] 1
-    assert_equal $result *
+    trace remove variable result write record_replacement
+    assert_equal $replacements {* * *}
 }
 
 runtime_case {regexp.txt::Regexp with a literal quote} runtime-asserted {
