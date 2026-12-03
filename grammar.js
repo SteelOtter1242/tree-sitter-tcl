@@ -206,11 +206,14 @@ module.exports = grammar({
 
     array_index: $ => prec(1, seq(token.immediate('('), $._array_index_content, ')')),
 
+    // Keep whitespace literal without outlexing identifiers after '$'.
     _array_index_content: $ => repeat1(choice(
       $.escaped_character,
       $.command_substitution,
       $.variable_substitution,
-      alias(token(prec(1, /[^$\\\[)]+/)), $.simple_word),
+      alias('$', $.simple_word),
+      alias(token(prec(1, /[ \t\r\n\f\v]+/)), $.simple_word),
+      alias(token(prec(-1, /[^$\\\[)]+/)), $.simple_word),
     )),
 
     _literal_array_index: $ => prec(1, seq(

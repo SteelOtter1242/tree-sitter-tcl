@@ -86,5 +86,6 @@ runtime_case {array.txt::Literal delimiters after substitutions in array indices
     set {items(id;tail)} plain
     set "items(id\{tail)" brace
     set {items(id(extra)} paren
+    set {items("$")} dollar
     eval $source
-} "quoted\nplain\nbrace\nparen)\n"
+} "quoted\nplain\nbrace\nparen)\ndollar\n"

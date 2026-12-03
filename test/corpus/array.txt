@@ -122,6 +122,7 @@ puts $items("$key;tail")
 puts $items($key;tail)
 puts $items(${key}{tail)
 puts $items(${key}(extra))
+puts $items("$")
 
 --------------------------------------------------------------------------------
 
@@ -155,4 +156,12 @@ puts $items(${key}(extra))
         (array_index
           (variable_substitution)
           (simple_word)))
-      (simple_word))))
+      (simple_word)))
+  (command (simple_word)
+    (word_list
+      (variable_substitution
+        (id)
+        (array_index
+          (simple_word)
+          (simple_word)
+          (simple_word))))))
