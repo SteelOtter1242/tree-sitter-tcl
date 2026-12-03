@@ -16,7 +16,8 @@ Independent parser fix on the [runtime-suite prerequisite](runtime-coverage.md).
 
 Upstream `90e87ed` rejects the valid multi-command, empty-substitution and
 leading-separator forms; this PR accepts them. Multiline checks preserve
-existing valid behavior; the two invalid forms remain rejected.
+existing valid behavior. The two invalid newline forms were previously accepted;
+this PR rejects them, matching Tcl.
 
 All **78/78** corpus cases have native checks: **66** runtime-asserted,
 **12** exact expected errors, **0** unmapped.
