@@ -218,7 +218,10 @@ if {$v} { ; # comment
 set out [setup; compute $v]
 set cont [helper alpha beta\
   ]
+set words [list first\
+second]
 set empty []
+proc sentinel {} {}
 
 --------------------------------------------------------------------------------
 
@@ -237,4 +240,9 @@ set empty []
       (command (simple_word)
         (word_list (simple_word) (simple_word)))))
   (set (id)
-    (command_substitution)))
+    (command_substitution
+      (command (simple_word)
+        (word_list (simple_word) (simple_word)))))
+  (set (id)
+    (command_substitution))
+  (procedure (simple_word) (arguments) (braced_word)))
