@@ -113,6 +113,8 @@ Newlines inside an array index
 puts $items(
 key
 )
+puts $items({a
+b})
 
 --------------------------------------------------------------------------------
 (source_file
@@ -122,4 +124,12 @@ key
     (variable_substitution
       (id)
       (array_index
-        (simple_word))))))
+        (simple_word)))))
+  (command
+    (simple_word)
+    (word_list
+      (variable_substitution
+        (id)
+        (array_index
+          (simple_word)
+          (simple_word))))))

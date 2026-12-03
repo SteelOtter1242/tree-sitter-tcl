@@ -22,8 +22,10 @@ runtime_case {commands.txt::Leading terminators in braced blocks and multi-comma
 runtime_case {array.txt::Newlines inside an array index} runtime-asserted {
     set key "\nkey\n"
     set items($key) stored
+    set key "{a\nb}"
+    set items($key) nested
     eval $source
-} "stored\n"
+} "stored\nnested\n"
 
 runtime_case {procedures.txt::Newline inside a braced procedure argument default} runtime-asserted {
     eval $source

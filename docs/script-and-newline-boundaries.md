@@ -8,10 +8,10 @@ Independent parser fix on the [runtime-suite prerequisite](runtime-coverage.md).
 | --- | --- |
 | `[setup; compute $v]`, `[]`, leading `;` in a body | Command order, last result, empty value and body execution |
 | Backslash-newline between words/before `]` | Separate arguments; following procedure remains callable |
-| Newlines inside an array index | Lookup prints the stored value |
+| Newlines inside an array index, including literal braces | Lookups print both stored values |
 | Multiline procedure defaults | Parameter names/defaults and no-argument calls work |
 | Multiline braced arithmetic/math, including indented continuations | Conditions execute; results are 3 and `sin(1)` |
-| Indented blank lines in a braced condition | Results for 0, 5 and 20 are false, true and true |
+| Mixed ordinary/continued blank lines in a braced condition | Results for 0, 5 and 20 are false, true and true |
 | `if $v` or `if sin(` crossing a newline | Exact native Tcl arity/expression errors |
 
 Upstream `90e87ed` rejects the valid multi-command, empty-substitution and
@@ -21,7 +21,7 @@ this PR rejects them, matching Tcl.
 
 All **78/78** corpus cases have native checks: **66** runtime-asserted,
 **12** exact expected errors, **0** unmapped.
-Parser **78/78**; highlighting **120/120**; Node **2/2**; Python **2/2**;
+Parser **78/78**; highlighting **120/120**; Node **4/4**; Python **2/2**;
 ESLint, Tcl runtime and fixture `tclint` pass.
 
 ```sh

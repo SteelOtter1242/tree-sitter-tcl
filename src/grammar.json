@@ -80,7 +80,7 @@
     },
     "_nl": {
       "type": "PATTERN",
-      "value": "\\r?\\n([ \\t\\r\\f\\v]*\\r?\\n)*"
+      "value": "\\r?\\n(?:[ \\t\\r\\f\\v]*(?:\\\\\\r?\\n|\\r?\\n))*"
     },
     "comment": {
       "type": "PATTERN",
@@ -824,7 +824,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "_word_with_substitutions"
+                "name": "_array_index_word"
               }
             ]
           }
@@ -832,6 +832,78 @@
         {
           "type": "STRING",
           "value": ")"
+        }
+      ]
+    },
+    "_array_index_word": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_word_simple_part"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_array_index_braces"
+            }
+          ]
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_concat"
+              },
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "_word_simple_part"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "_array_index_braces"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "_array_index_braces": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "{"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_nl"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_array_index_word"
+              }
+            ]
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "}"
         }
       ]
     },

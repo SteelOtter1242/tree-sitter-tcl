@@ -110,6 +110,8 @@ Multiline braced condition with indented blank lines
 ================================================================================
 
 if {
+\
+
   ($v > 0 &&
     
    $v < 10)

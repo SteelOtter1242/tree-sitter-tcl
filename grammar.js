@@ -60,7 +60,7 @@ module.exports = grammar({
     ),
 
     _terminator: _ => choice(/\r?\n/, ';'),
-    _nl: _ => /\r?\n([ \t\r\f\v]*\r?\n)*/,
+    _nl: _ => /\r?\n(?:[ \t\r\f\v]*(?:\\\r?\n|\r?\n))*/,
 
     // An unpaired backslash continues a comment across LF or CRLF; pairs do not.
     // Allow a final backslash when the comment ends at EOF.
@@ -202,8 +202,17 @@ module.exports = grammar({
 
     array_index: $ => seq(
       token.immediate('('),
-      repeat(choice($._nl, $._word_with_substitutions)),
+      repeat(choice($._nl, $._array_index_word)),
       ')',
+    ),
+
+    _array_index_word: $ => interleaved1(choice(
+      $._word_simple_part,
+      $._array_index_braces,
+    ), $._concat),
+
+    _array_index_braces: $ => seq(
+      '{', repeat(choice($._nl, $._array_index_word)), '}',
     ),
 
     variable_substitution: $ => seq(
