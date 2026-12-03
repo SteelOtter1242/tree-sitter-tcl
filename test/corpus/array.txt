@@ -120,6 +120,8 @@ Literal delimiters after substitutions in array indices
 
 puts $items("$key;tail")
 puts $items($key;tail)
+puts $items(${key}{tail)
+puts $items(${key}(extra))
 
 --------------------------------------------------------------------------------
 
@@ -138,4 +140,19 @@ puts $items($key;tail)
         (id)
         (array_index
           (variable_substitution (id))
-          (simple_word))))))
+          (simple_word)))))
+  (command (simple_word)
+    (word_list
+      (variable_substitution
+        (id)
+        (array_index
+          (variable_substitution)
+          (simple_word)))))
+  (command (simple_word)
+    (word_list
+      (variable_substitution
+        (id)
+        (array_index
+          (variable_substitution)
+          (simple_word)))
+      (simple_word))))

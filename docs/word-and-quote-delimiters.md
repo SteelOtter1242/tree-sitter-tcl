@@ -16,7 +16,7 @@ Independent parser fix on the [runtime-suite prerequisite](runtime-coverage.md).
 | Quoted array-index whitespace | Existing array case prints the added value |
 | Command following `regexp` | Executes separately and returns its result |
 | Literal parentheses around spaces/newlines/semicolons | Separate arguments and commands; exact stdout |
-| Semicolons after array-index substitutions | Quoted/unquoted indices resolve to distinct stored values |
+| Semicolons/braces/parentheses in array indices | Literal index characters; the first `)` ends the index |
 
 The new literal forms fail upstream `90e87ed` parsing and pass this PR.
 Array whitespace and the command following `regexp` are preservation guards.
