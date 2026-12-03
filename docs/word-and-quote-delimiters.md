@@ -17,7 +17,7 @@ Independent parser fix on the [runtime-suite prerequisite](runtime-coverage.md).
 | Command following `regexp` | Executes separately and returns its result |
 
 The new literal forms fail upstream `90e87ed` parsing and pass this PR.
-The existing array fixture guards whitespace preservation.
+Array whitespace and the command following `regexp` are preservation guards.
 All **78/78** corpus cases have native checks: **68** runtime-asserted,
 **10** exact expected errors, **0** unmapped.
 Parser **78/78**; highlighting **123/123**; Node **1/1**; Python **2/2**;
