@@ -92,4 +92,8 @@ dict for {key status} $coverage {
         incr rejected
     }
 }
+# Keep the original baseline without preventing parser PRs from adding cases.
+if {$accepted < 60 || $rejected < 10} {
+    error "Runtime coverage fell below the baseline: 60 runtime-asserted, 10 expected-error"
+}
 puts "Coverage: $accepted runtime-asserted; $rejected expected-error; $missing not-covered"

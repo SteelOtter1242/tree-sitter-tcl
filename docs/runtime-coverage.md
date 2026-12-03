@@ -6,7 +6,8 @@ no grammar changes. CI runs the native Tcl suite on Linux.
 **70/70 cases mapped:** 60 runtime-asserted, 10 expected-error, 0 not-covered.
 [Grouped scripts](../test/runtime/) name each corpus case explicitly and execute
 its original bytes in a fresh Tcl process, preserving whitespace and EOF.
-The runner rejects missing, duplicate or unknown mappings and checks stdout.
+The runner rejects missing, duplicate or unknown mappings, checks stdout, and
+rejects coverage below the original 60/10 baseline while allowing added cases.
 
 Assertions cover values, argument boundaries, command order and side effects.
 Negative cases require exact Tcl error codes/messages: eight malformed inputs,
