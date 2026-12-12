@@ -126,9 +126,9 @@ if ([check $v]) then {
 }
 if {
   ($v > 0 &&
-    
+
    $v < 10)
-    
+
   || $v == 20
 } then {
   helper
